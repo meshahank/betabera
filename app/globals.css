@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* BETABERA palette: ink, maroon, ember, gold, peach */
+:root {
+  color-scheme: dark;
+  --ink: #1a0400;
+  --maroon: #4d0604;
+  --ember: #c93c08;
+  --gold: #fbb94a;
+  --peach: #ffd7ae;
+
+  --background: var(--maroon);
+  --foreground: var(--peach);
+  --card: var(--ink);
+  --card-foreground: var(--peach);
+  --popover: var(--ink);
+  --popover-foreground: var(--peach);
+  --primary: var(--peach);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ember);
+  --secondary-foreground: var(--peach);
+  --muted: color-mix(in oklab, var(--peach) 12%, transparent);
+  --muted-foreground: color-mix(in oklab, var(--peach) 70%, transparent);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
+  --destructive: #ff5a36;
+  --border: color-mix(in oklab, var(--peach) 22%, transparent);
+  --input: color-mix(in oklab, var(--peach) 22%, transparent);
+  --ring: var(--gold);
+  --radius: 1.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-playwrite), var(--font-manjari), cursive;
+  --font-malayalam: var(--font-manjari), var(--font-playwrite), cursive;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-ink: var(--ink);
+  --color-maroon: var(--maroon);
+  --color-ember: var(--ember);
+  --color-gold: var(--gold);
+  --color-peach: var(--peach);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.4);
+  --radius-md: calc(var(--radius) * 0.6);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+  --radius-4xl: calc(var(--radius) * 3.2);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: var(--maroon);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+/* The brand "B" mark, used as a colourable mask */
+.mask-b {
+  -webkit-mask-image: url('/brand/b-peach.png');
+  mask-image: url('/brand/b-peach.png');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Static film grain: one cheap, fixed overlay across the whole experience */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.bg-dusk {
+  background-image: url('/brand/bg.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Corner language lifted from the logo: one square corner, the rest generous */
+.b-corners {
+  border-radius: 0 var(--b-radius, 7rem) var(--b-radius, 7rem) var(--b-radius, 7rem);
+}
+
+.script-reveal {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--wipe, 0%) - 12%), transparent var(--wipe, 0%));
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--wipe, 0%) - 12%), transparent var(--wipe, 0%));
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
